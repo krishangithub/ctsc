@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctsc"
+version = "1.0.0"
+description = "Cloud Trust Score Calculator"
+readme = "README.md"
+requires-python = ">=3.9"
+
+authors = [
+  { name="Krishan Kumar", email="aapkakk@gmail.com" }
+]
+
+license = { text="MIT" }
+
+keywords = [
+  "cloud-security",
+  "cybersecurity",
+  "trust-score",
+  "risk-analysis"
+]
+
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
