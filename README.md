@@ -36,10 +36,10 @@ The project is designed for:
 
 # Supported Cloud Vendors
 
-* AWS
-* AZURE
-* GCP
-* ORACLE CLOUD
+* CSP-Profile-A
+* CSP-Profile-B
+* CSP-Profile-C
+* CSP-Profile-D
 
 ---
 
@@ -143,7 +143,7 @@ python examples/example_usage.py
 Expected output:
 
 ```python
-dict_keys(['AWS', 'AZURE', 'GCP', 'ORACLE CLOUD'])
+dict_keys(['CSP-Profile-A', 'CSP-Profile-B', 'CSP-Profile-C', 'CSP-Profile-D'])
 ```
 
 ---
@@ -171,10 +171,10 @@ This executes the complete pipeline:
 Running the full pipeline generates:
 
 ```text
-aws_trust_audit.txt
-azure_trust_audit.txt
-gcp_trust_audit.txt
-oracle_cloud_trust_audit.txt
+csp-profile-a_trust_audit.txt
+csp-profile-b_trust_audit.txt
+csp-profile-c_trust_audit.txt
+csp-profile-d_cloud_trust_audit.txt
 ```
 
 Each file contains:
@@ -272,10 +272,10 @@ This prevents optional strengths from masking critical security weaknesses.
 
 | Trust Score | Classification |
 | ----------- | -------------- |
-| > 9         | SUPER          |
-| > 8         | EXCELLENT      |
-| > 7         | GOOD           |
-| < 7         | LIMITED        |
+| > 9         | VERY HIGH      |
+| > 8         | HIGH           |
+| > 7         | MODERATE       |
+| < 7         | LOW            |
 
 ---
 

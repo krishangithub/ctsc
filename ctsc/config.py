@@ -9,10 +9,10 @@ MAX_FAILURE_THRESHOLD = 15
 TRUST_SCORE_SCALE = 10
 
 VENDORS = (
-    "AWS",
-    "AZURE",
-    "GCP",
-    "ORACLE CLOUD"
+    "CSP-Profile-A",
+    "CSP-Profile-B",
+    "CSP-Profile-C",
+    "CSP-Profile-D"
 )
 
 OUTPUT_REPORT_FILE = "cloud_trust_audit_report_realtime.txt"

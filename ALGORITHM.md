@@ -1,10 +1,10 @@
-# GLOBAL CLOUD TRUST ENGINE (GCTE) — ALGORITHM
+# CLOUD TRUST ASSESSMENT SCORE CALCULATOR — ALGORITHM
 
 ---
 
 # Step 1 — Start System
 
-Initialize execution of the Global Cloud Trust Engine.
+Initialize execution of the Cloud Trust Assessment score Engine.
 
 ---
 
@@ -136,10 +136,10 @@ final_trust_score =
 
 If:
 
-* score > 9 → SUPER
-* score > 8 → EXCELLENT
-* score > 7 → GOOD
-* otherwise → LIMITED
+* score > 9 → VERY HIGH
+* score > 8 → HIGH
+* score > 7 → MODERATE
+* otherwise → LOW
 
 ---
 

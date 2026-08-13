@@ -90,13 +90,13 @@ def generate_vendor_audit_report(
     report_lines.append("\nSECURITY CLASSIFICATION RESULT")
 
     if final_trust_score > 9:
-        verdict = "SUPER — Suitable for Restricted, Confidential, Internal & Public Data"
+        verdict = "VERY HIGH — Strong performance under the defined assessment criteria"
     elif final_trust_score > 8:
-        verdict = "EXCELLENT — Suitable for Confidential, Internal & Public Data"
+        verdict = "HIGH — Good performance under the defined assessment criteria"
     elif final_trust_score > 7:
-        verdict = "GOOD — Suitable for Internal & Public Data"
+        verdict = "MODERATE — Moderate performance under the defined assessment criteria"
     else:
-        verdict = "LIMITED — Suitable Only for Public/Declassified Data"
+        verdict = "LOW — Areas requiring further assessment or improvement"
 
     report_lines.append(verdict)
     report_lines.append("=" * 95)
@@ -139,7 +139,7 @@ def print_all_vendor_metrics(vendors_metrics: Dict[str, Dict[str, dict]]) -> Non
     """
 
     print("\n" + "=" * 80)
-    print("GLOBAL CLOUD TRUST ENGINE — METRIC REGISTRY AUDIT VIEW")
+    print("CLOUD TRUST ASSESSMENT SCORE ENGINE — METRIC REGISTRY AUDIT VIEW")
     print("=" * 80)
 
     for vendor, metrics in vendors_metrics.items():
@@ -158,7 +158,7 @@ def print_all_vendor_metrics(vendors_metrics: Dict[str, Dict[str, dict]]) -> Non
         print("-" * 80)
 
     print("\n" + "=" * 80)
-    print("END OF GLOBAL METRIC AUDIT REPORT")
+    print("END OF CLOUD TRUST ASSESSMENT METRIC AUDIT REPORT")
     print("=" * 80)
 
 def print_consolidated_trust_score_for_all_vendors(vendors_metrics: Dict[str, Dict[str, dict]]) -> None:
@@ -166,26 +166,38 @@ def print_consolidated_trust_score_for_all_vendors(vendors_metrics: Dict[str, Di
     print("\n" + "=" * 80)
     print("CLOUD TRUST SCORES (0–10 SCALE) LEGENDS")
     print("=" * 80)
-    print("final_trust_score > 9 ::: SUPER — Suitable for Restricted, Confidential, Internal & Public Data")
-    print("final_trust_score > 8 ::: EXCELLENT — Suitable for Confidential, Internal & Public Data")
-    print("final_trust_score > 7 ::: GOOD — Suitable for Internal & Public Data")
-    print("final_trust_score < 7 ::: LIMITED — Suitable Only for Public/Declassified Data")
+    print("final_trust_score > 9 ::: VERY HIGH — Strong result under the defined assessment model")
+    print("final_trust_score > 8 ::: HIGH — Favourable result under the defined assessment model")
+    print("final_trust_score > 7 ::: MODERATE — Intermediate result under the defined assessment model")
+    print("final_trust_score < 7 ::: LOW — Further assessment may be warranted")
   
     print("\n" + "=" * 80)
-    print("FINAL CLOUD TRUST SCORES (0–10 SCALE)")
+    print("FINAL CLOUD TRUST ASSESSMENT SCORES (0–10 SCALE)")
     print("=" * 80)
 
     trust_results = calculate_all_vendors_trust_scores(vendors_metrics)
 
     for vendor, (score, failed_metrics) in trust_results.items():
         if score > 9:
-            print(f"{vendor:15s} → Trust Score: {score}", "(SUPER — Suitable for Restricted, Confidential, Internal & Public Data)")
+            print(
+                f"{vendor:15s} → Trust Assessment Score: {score}",
+                "(VERY HIGH — Strong result under the defined assessment model)"
+            )
         elif score > 8:
-            print(f"{vendor:15s} → Trust Score: {score}", "(EXCELLENT — Suitable for Confidential, Internal & Public Data)")
+            print(
+                f"{vendor:15s} → Trust Assessment Score: {score}",
+                "(HIGH — Favourable result under the defined assessment model)"
+            )
         elif score > 7:
-            print(f"{vendor:15s} → Trust Score: {score}", "(GOOD — Suitable for Internal & Public Data)")
+            print(
+                f"{vendor:15s} → Trust Assessment Score: {score}",
+                "(MODERATE — Intermediate result under the defined assessment model)"
+            )
         else:
-            print(f"{vendor:15s} → Trust Score: {score}", "(LIMITED — Suitable Only for Public/Declassified Data)")
+            print(
+                f"{vendor:15s} → Trust Assessment Score: {score}",
+                "(LOW — Further assessment may be warranted)"
+            )
 
         if failed_metrics:
             print("   Failed Mandatory Metrics:")
